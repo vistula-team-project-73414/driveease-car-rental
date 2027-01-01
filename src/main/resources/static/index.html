@@ -3,21 +3,208 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DriveEase Car Rental</title>
+
+    <title>DriveEase | Car Rental</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #222;
+        }
+
+        header {
+            background: #14213d;
+            color: white;
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #14213d, #1f4068);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero h2 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #dce5f2;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+            font-size: 30px;
+        }
+
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .car-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+        }
+
+        .car-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .car-card h3 {
+            margin-top: 0;
+            color: #14213d;
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #fca311;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #e8f5e9;
+            color: #2e7d32;
+            font-size: 13px;
+        }
+
+        .unavailable {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        footer {
+            margin-top: 60px;
+            background: #14213d;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>Welcome to DriveEase Car Rental</h1>
+<header>
+    <h1>DriveEase</h1>
 
-    <p>Find and book your perfect rental car.</p>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#cars">Our Cars</a>
+    </nav>
+</header>
 
-    <h2>Our Services</h2>
+<section class="hero">
+    <h2>Find Your Perfect Ride</h2>
+    <p>Affordable, reliable and comfortable car rentals.</p>
+</section>
 
-    <ul>
-        <li>Browse available cars</li>
-        <li>Book rental vehicles</li>
-        <li>Manage reservations</li>
-    </ul>
+<main class="container" id="cars">
+    <h2 class="section-title">Available Rental Cars</h2>
+
+    <div class="car-grid" id="carList">
+        <p>Loading cars...</p>
+    </div>
+</main>
+
+<footer>
+    <p>© 2027 DriveEase Car Rental. All rights reserved.</p>
+</footer>
+
+<script>
+    async function loadCars() {
+        const carList = document.getElementById("carList");
+
+        try {
+            const response = await fetch("/api/cars");
+
+            if (!response.ok) {
+                throw new Error("Failed to load cars");
+            }
+
+            const cars = await response.json();
+
+            carList.innerHTML = "";
+
+            if (cars.length === 0) {
+                carList.innerHTML = "<p>No cars available yet.</p>";
+                return;
+            }
+
+            cars.forEach(car => {
+                const card = document.createElement("div");
+                card.className = "car-card";
+
+                const title = document.createElement("h3");
+                title.textContent = `${car.brand} ${car.model}`;
+
+                const price = document.createElement("p");
+                price.className = "price";
+                price.textContent = `${car.pricePerDay} PLN / day`;
+
+                const status = document.createElement("span");
+                status.className = car.available
+                    ? "status"
+                    : "status unavailable";
+
+                status.textContent = car.available
+                    ? "Available"
+                    : "Unavailable";
+
+                card.appendChild(title);
+                card.appendChild(price);
+                card.appendChild(status);
+
+                carList.appendChild(card);
+            });
+
+        } catch (error) {
+            carList.textContent = "Unable to load cars. Please try again.";
+            console.error(error);
+        }
+    }
+
+    loadCars();
+</script>
 
 </body>
 </html>
