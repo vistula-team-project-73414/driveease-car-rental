@@ -1,0 +1,88 @@
+/* DriveEase Frontend Improvements */
+/* Student 2 Contribution */
+
+body {
+    background: #f0f4f8;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+header {
+    background: #101d35;
+    padding: 22px 8%;
+}
+
+header h1 {
+    letter-spacing: 1px;
+}
+
+nav a {
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #fca311;
+}
+
+.hero {
+    background: linear-gradient(135deg, #101d35, #294c78);
+    padding: 100px 20px;
+}
+
+.hero h2 {
+    font-size: 46px;
+    font-weight: 700;
+}
+
+.car-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.car-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.booking-section {
+    border-top: 5px solid #fca311;
+}
+
+.booking-section input:focus {
+    outline: 2px solid #fca311;
+    border-color: #fca311;
+}
+
+button {
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    nav a {
+        margin: 0 10px;
+    }
+
+    .hero {
+        padding: 60px 20px;
+    }
+
+    .hero h2 {
+        font-size: 32px;
+    }
+
+    .container {
+        margin: 30px auto;
+    }
+
+    .booking-section {
+        padding: 25px 20px;
+    }
+}
